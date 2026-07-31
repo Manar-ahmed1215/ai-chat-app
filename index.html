@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Engineering Studio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Highlight.js for Code Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" />
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <h2>⚡ Vibe Studio</h2>
+        </div>
+        <button id="theme-toggle-btn" class="icon-btn" title="تغيير الثيم">🌙</button>
+      </div>
+
+      <!-- New Chat Button -->
+      <button id="new-chat-btn" class="btn btn-primary btn-new-chat">
+        <span>➕</span> محادثة جديدة
+      </button>
+
+      <!-- Chat History List -->
+      <div class="chat-history-list" id="chat-history-list">
+        <!-- Dynamic History Items -->
+      </div>
+
+      <!-- Main Config Grid -->
+      <div class="config-grid">
+        <div class="control-group">
+          <label for="provider-select">المزود</label>
+          <select id="provider-select">
+            <option value="pollinations">Pollinations AI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="model-select">الموديل</label>
+          <select id="model-select"></select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="role-select">التخصص / المهارة</label>
+        <select id="role-select">
+          <option value="prompt_engineer">Prompt Engineer</option>
+          <option value="software_engineer">Software Engineer</option>
+          <option value="frontend_dev">Front-End Developer</option>
+          <option value="backend_dev">Back-End Developer</option>
+          <option value="fullstack_dev">Full Stack Developer</option>
+          <option value="ui_ux">UI/UX Designer</option>
+          <option value="database_expert">Database Expert</option>
+          <option value="devops">DevOps Engineer</option>
+          <option value="ai_engineer">AI Engineer</option>
+          <option value="code_reviewer">Code Reviewer</option>
+          <option value="technical_writer">Technical Writer</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="api-key-input">API Key</label>
+        <input type="password" id="api-key-input" placeholder="اختياري لـ Gemini / OpenAI" />
+      </div>
+
+      <hr />
+
+      <!-- Advanced Prompt Settings Collapsible Group -->
+      <details class="advanced-settings">
+        <summary>⚙️ إعدادات البرومبت المتقدمة</summary>
+        <div class="details-content">
+          <div class="control-group">
+            <label for="system-prompt">System Prompt</label>
+            <textarea id="system-prompt" rows="2"></textarea>
+          </div>
+
+          <div class="control-group">
+            <label for="context-input">Context</label>
+            <textarea id="context-input" rows="2" placeholder="سياق المشروع أو المحادثة..."></textarea>
+          </div>
+
+          <div class="control-group">
+            <label for="constraints-input">Constraints</label>
+            <textarea id="constraints-input" rows="2" placeholder="القيود والقواعد..."></textarea>
+          </div>
+
+          <div class="control-group">
+            <label for="temp-slider">
+              Temperature: <span id="temp-val">0.7</span>
+            </label>
+            <input type="range" id="temp-slider" min="0" max="1" step="0.1" value="0.7" />
+          </div>
+        </div>
+      </details>
+
+      <div class="sidebar-actions">
+        <button id="clear-chat-btn" class="btn btn-danger-outline">مسح كل المحادثات</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <h3 id="current-role-title">Prompt Engineer Assistant</h3>
+      </header>
+
+      <div class="messages-container" id="messages-container"></div>
+
+      <div class="typing-indicator hidden" id="typing-indicator">
+        الذكاء الاصطناعي يفكر ويكتب...
+      </div>
+
+      <footer class="chat-footer">
+        <div class="input-wrapper">
+          <textarea id="user-input" rows="2" placeholder="اكتب رسالتك أو البرومبت هنا..."></textarea>
+          <div class="button-group">
+            <button id="send-btn" class="btn btn-primary">إرسال</button>
+            <button id="stop-btn" class="btn btn-warning hidden">إيقاف</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  
+  <!-- App JS Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
